@@ -1,0 +1,49 @@
+name: Multi-OS Testing - Rawad
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  test-ubuntu:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Print Start Message
+        run: echo "Testing on Ubuntu..."
+
+      - name: Display OS Information
+        run: uname -a
+
+      - name: Create Test File
+        run: echo "Ubuntu test by Rawad" > test-ubuntu.txt
+
+      - name: Display File Contents
+        run: cat test-ubuntu.txt
+
+      - name: Print Completion Message
+        run: echo "Ubuntu tests completed"
+
+  test-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Print Start Message
+        run: Write-Output "Testing on Windows..."
+
+      - name: Display OS Information
+        run: Get-ComputerInfo | Select-Object OsName, OsEdition, OsVersion
+
+      - name: Create Test File
+        run: Set-Content -Path test-windows.txt -Value "Windows test by Rawad"
+
+      - name: Display File Contents
+        run: Get-Content -Path test-windows.txt
+
+      - name: Print Completion Message
+        run: Write-Output "Windows tests completed"
